@@ -1,0 +1,66 @@
+[project]
+name = "sagemaker-end-to-end-tabular-ml-project"
+version = "0.1.0"
+description = "Production-ready fraud detection pipeline using AWS SageMaker with XGBoost, Feature Store, Clarify, and automated ML pipelines"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    {name = "AWS ML Team", email = "ml-team@example.com"}
+]
+license = {text = "MIT"}
+keywords = ["sagemaker", "fraud-detection", "machine-learning", "aws", "xgboost"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "boto3>=1.40.11",
+    "fastparquet>=2024.11.0",
+    "imbalanced-learn>=0.14.0",
+    "joblib>=1.3.2",
+    "jsonschema>=4.25.0",
+    "matplotlib>=3.8.0",
+    "numpy>=1.26.4",
+    "pandas>=2.3.1",
+    "pyarrow>=21.0.0",
+    "pytest>=8.4.1",
+    "python-dotenv>=1.1.1",
+    "retrying>=1.4.2",
+    "s3fs>=0.4.2",
+    "sagemaker>=2.250.0",
+    "scikit-learn>=1.4,<1.6",
+    "seaborn>=0.13.2",
+    "shap>=0.48.0",
+    "xgboost>=3.0.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=6.2.1", 
+    "black>=25.1.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+    "ipython>=8.0.0",
+    "jupyter>=1.0.0",
+]
+ml = [
+    "lightgbm>=4.6.0",
+    "mlflow>=3.2.0", 
+    "optuna>=3.0.0",
+    "hyperopt>=0.2.7",
+]
+monitoring = [
+    "smdebug>=1.0.34",
+    "loguru>=0.7.3",
+    "gputil>=1.4.0",
+]
+
+[project.scripts]
+fraud-pipeline = "main:main"
+fraud-setup = "scripts.setup_and_deploy:main"
+fraud-tune = "scripts.hyperparameter_tuning:main"
